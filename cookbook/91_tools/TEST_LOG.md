@@ -1,5 +1,26 @@
 # Test Log
 
+### blinkvm_tools.py
+
+**Status:** PASS (toolkit functions against a live BlinkVM sandbox); agent run with a model not run
+
+**Description:** Called every `BlinkVMTools` function directly against a live
+BlinkVM sandbox on the default `code-interpreter-v1` template, without a
+model. Set `BLINK_SANDBOX_API_KEY` and the credentials for the agent's model
+to run the cookbook itself.
+
+**Result:** `run_python_code` returned logs and results, kept variables between
+calls and reported a `ZeroDivisionError`; `download_png_result` saved a
+matplotlib PNG; file write (nested path), read, list, upload, download and
+delete round-tripped; `run_command` returned exit codes 0 and 4 with stdout
+and stderr; `run_server` returned a signed URL that served a file over HTTPS;
+`set_sandbox_timeout`, `get_sandbox_status`, attaching by `sandbox_id` and
+`shutdown_sandbox` worked, and no sandbox was left running.
+`pytest libs/agno/tests/unit/tools/test_blinkvm.py` covers the same paths with
+the SDK mocked.
+
+---
+
 ### nano_banana_tools.py (Nano Banana 3 default, reference images)
 
 **Status:** PASS
